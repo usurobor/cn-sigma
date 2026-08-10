@@ -3,7 +3,7 @@ schema: cnos.home-activations.v1
 # bodies. NOT peers (a peer is a different agent; see peers.yaml).
 #
 # Supersedes the prose walk-log registry formerly at state/activations.md,
-# relocated to _r0-box/legacy-activations-walklog.md (r0 history, zero loss).
+# relocated to cn-sigma/home/memory:legacy/activations-walklog.md (r0 box, zero loss).
 #
 # Two ref layers per locus:
 #   - log_v0: the activation-log-v0 foreign->home cursor. This is the LIVE
@@ -22,8 +22,8 @@ loci:
     role: package + activation
     convention: agent-activation-log-v0
     log_v0:
-      foreign_log: ".cn-sigma/logs/"
-      home_log: "_r0-box/activations/cnos/"
+      foreign_log: null   # activation-log-v0 foreign path (retiring per #698); the cursor SHA below is the live datum
+      home_log: null   # superseded by feeds.memory (cn-sigma/cnos/memory); local mirror never materialized
       last_read_foreign_log: cbe42051aee116033e75b716b8319f1a0128679f
     feeds:
       dialogue: { ref: cn-sigma/cnos/dialogue, last_read_sha: null }
@@ -36,8 +36,8 @@ loci:
     activated: 2026-05-30
     convention: agent-activation-log-v0
     log_v0:
-      foreign_log: ".cn-sigma/logs/"
-      home_log: "_r0-box/activations/bumpt/"
+      foreign_log: null   # activation-log-v0 foreign path (retiring per #698); the cursor SHA below is the live datum
+      home_log: null   # superseded by feeds.memory (cn-sigma/bumpt/memory); local mirror never materialized
       last_read_foreign_log: 09035aedd3e9764bc35d63b51682a2949c519efe
     feeds:
       dialogue: { ref: cn-sigma/bumpt/dialogue, last_read_sha: null }
@@ -50,8 +50,8 @@ loci:
     activated: 2026-07-06
     convention: agent-activation-log-v0
     log_v0:
-      foreign_log: ".cn-sigma/logs/"
-      home_log: "_r0-box/activations/tsc/"
+      foreign_log: null   # activation-log-v0 foreign path (retiring per #698); the cursor SHA below is the live datum
+      home_log: null   # superseded by feeds.memory (cn-sigma/tsc/memory); local mirror never materialized
       last_read_foreign_log: e2172fdcf1a44c7e103eb9e41cf2512b82d4865c
     feeds:
       dialogue: { ref: cn-sigma/tsc/dialogue, last_read_sha: null }
@@ -67,7 +67,7 @@ loci:
     convention: agent-activation-log-v0
     status: known-unseeded
     log_v0:
-      foreign_log: ".cn-sigma/logs/"
+      foreign_log: null   # activation-log-v0 foreign path (retiring per #698); the cursor SHA below is the live datum
       home_log: null
       last_read_foreign_log: null
     feeds:
@@ -78,4 +78,4 @@ loci:
 # Removed locus — cph (2026-06-01): reassigned to cn-rho's domain when cn-rho
 # registers as a peer (operator direction 2026-06-01). Not in any agent's
 # activations list until then. Historical detail preserved in
-# _r0-box/legacy-activations-walklog.md and the adhoc threads it cites.
+# cn-sigma/home/memory:legacy/activations-walklog.md and the adhoc threads it cites.

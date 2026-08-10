@@ -32,5 +32,5 @@ peers:
 # Pending peer — cn-rho (researcher persona; cdr package profile). When cn-rho
 # registers as a hub, cph becomes one of cn-rho's activations (operator
 # direction 2026-06-01). Cross-persona comms convention designed then; not
-# prebuilt. See _r0-box/legacy-activations-walklog.md and the old state/peers.md
-# (relocated under state/) for the full narrative.
+# prebuilt. See cn-sigma/home/memory:legacy/{activations-walklog.md,peers.md}
+# for the full narrative.

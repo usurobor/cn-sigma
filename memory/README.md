@@ -1,14 +1,15 @@
-# Reflections — the r1+ compaction tower
+# Memory — the r1+ compaction tower
 
 Home **is** Sigma. This directory holds the rank-1-and-up reflection tower that
-lives ON HEAD. Raw evidence (r0) does not live here — it is transported
-off-HEAD (see `../_r0-box/README.md`).
+lives ON HEAD. Raw evidence (r0) does not live here — it is kept off-HEAD on the
+writer-owned orphan ref `cn-sigma/home/memory` (`git fetch origin
+cn-sigma/home/memory`).
 
 ## Rank ↔ cadence model (#690 / #698)
 
-| Rank | Cadence | Directory | What it is |
+| Rank | Cadence | Location | What it is |
 |---|---|---|---|
-| **r0** | continuous | `../_r0-box/` (off-HEAD) | Raw evidence: adhoc, activation logs, rca, coordination surfaces. Fans out. |
+| **r0** | continuous | `cn-sigma/home/memory` ref (off-HEAD) | Raw evidence: adhoc, archived threads, rca, legacy walk-log. Fans out. |
 | **r1** | daily | `r1/` | Daily compactions that cite r0. |
 | **r2** | weekly | `r2/` | Weekly rollups compacting r1. |
 | **r3** | monthly / quarterly / half-yearly | `r3/` | Longer-horizon rollups compacting r2 (and lower r3). |

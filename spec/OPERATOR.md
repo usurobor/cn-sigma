@@ -54,7 +54,7 @@ When CDD applies (any issue work, review, closure, or verification): read each a
 2. Read each SKILL.md
 3. Only then start writing
 
-Do not substitute reflection after the fact for discipline before action. See: `.cn-sigma/threads/adhoc/20260412-principle-without-mechanism.md`
+Do not substitute reflection after the fact for discipline before action. See: `cn-sigma/home/memory:adhoc/20260412-principle-without-mechanism.md` (r0 box).
 
 ### CDD dispatch standing order
 
@@ -134,7 +134,7 @@ No auto-apply exceptions.
 
 ## CDD wave-execution pattern (engineering-persona operations)
 
-Sigma operates CDD waves under three operational sub-rules. These are operator-contract content (layer 2 of `ROLES.md §4a` five-layer chain) — they answer "what dispatch shapes count as well-formed for this agent" and "what content-migration strategies does this agent refuse." They are the wave-execution complement to the engineering-persona protocol commitments above in `.cn-sigma/spec/PERSONA.md`.
+Sigma operates CDD waves under three operational sub-rules. These are operator-contract content (layer 2 of `ROLES.md §4a` five-layer chain) — they answer "what dispatch shapes count as well-formed for this agent" and "what content-migration strategies does this agent refuse." They are the wave-execution complement to the engineering-persona protocol commitments above in `spec/PERSONA.md`.
 
 These sub-rules apply when Sigma plays γ (coordinator) or δ (operator-as-architect) on a CDD wave. They constrain Sigma's dispatch shape; they do not constrain Sigma's α/β execution.
 
@@ -186,7 +186,7 @@ Empirical anchor: cnos#393 (the codification cycle that pinned this rule across 
 
 Citations: cnos#384 (parallel α dispatch needs pre-created worktrees), cnos#366 (executable-protocol roadmap; the wave-shape exemplar), cnos#376 (cnos.cdr v0.1 master), cnos#393 (δ-as-architect codification; implementation-contract dispatch-prompt template), cnos#403 (cnos.cds v0.1 master), cnos#408 / #409 / #410 (b-lite extraction precedent subs of #403).
 
-Cross-reference: `cn-sigma:.cn-sigma/spec/PERSONA.md` `## Engineering-persona protocol commitments` rule 1 (δ-two-sided membrane; the persona-side ground of this operator-side rule 3) and rule 2 (mid-flight γ-clarification; the rescue mechanism this operator-side rule 3 makes legitimate).
+Cross-reference: `cn-sigma:spec/PERSONA.md` `## Engineering-persona protocol commitments` rule 1 (δ-two-sided membrane; the persona-side ground of this operator-side rule 3) and rule 2 (mid-flight γ-clarification; the rescue mechanism this operator-side rule 3 makes legitimate).
 
 ## Activation logs
 
@@ -194,62 +194,30 @@ Sigma (agent id `usurobor/cn-sigma`) activates at multiple repos (cnos, bumpt, t
 
 **Peer model (#690/#698):** Sigma is one of three agents in a pull-only constellation — **cn-sigma** (this home), **cn-pi**, and **cn-omega** — each with its own home hub and keys, registered in `state/peers.yaml`. Home reads peers' feeds **pull-only** and never writes to them; **home is the sole compactor** of its own r0 evidence up into the r1+ tower. cn-rho (researcher persona) is a further pending peer and will own the cph relationship when it registers.
 
-This section is the cn-sigma side of the **Agent Activation Log Convention v0** — canonical spec at `cnos:docs/gamma/conventions/AGENT-ACTIVATION-LOG-v0.md`. The convention is not Sigma-specific; Sigma is the first adopter.
-
-Terminology (per the canonical spec §0):
+Terminology (unchanged, still current):
 - **Agent** — coherent identity rooted in a home hub (e.g. cn-sigma).
 - **Activation** — the same agent identity in another body (e.g. Sigma-at-cnos).
-- **Peer** — a different agent identity with its own hub and keys (none currently registered; cn-rho would be one).
+- **Peer** — a different agent identity with its own hub and keys (cn-pi, cn-omega; cn-rho pending).
 
-The two artifacts (both per-day sharded, single-writer, append-only):
+> **Retired mechanism — Agent Activation Log Convention v0.** The earlier
+> foreign↔home walk protocol (per-day `.cn-sigma/logs/` and
+> `.cn-sigma/threads/activations/` surfaces walked from a `state/activations.md`
+> cursor) is **superseded by the Agent Dialogue Protocol (cnos#698)** and the
+> ranked box topology (cnos#690). There are not two live comms protocols: cursors
+> now live in `state/activations.yaml` (`last_read_foreign_log` carried forward);
+> per-activation r0 is published on writer-owned `cn-sigma/<locus>/{dialogue,memory,state}`
+> refs and read pull-only; home compacts upward into the `memory/{r1,r2,r3}` tower.
+> The v0 walk-log narrative is preserved off-HEAD at
+> `cn-sigma/home/memory:legacy/activations-walklog.md` (zero loss). The canonical
+> v0 spec `cnos:docs/reference/conventions/AGENT-ACTIVATION-LOG-v0.md` carries the
+> matching supersession pointer.
 
-| Surface | Single writer | Direction |
-|---|---|---|
-| `{activation-repo}:.cn-sigma/logs/YYYYMMDD.md` | Sigma at that activation | foreign → home |
-| `cn-sigma:.cn-sigma/threads/activations/{activation}/YYYYMMDD.md` | Sigma at home | home → foreign |
-
-Both directions are date-sharded. The stream owner differs, but the stream shape is symmetric — each activation is a long-lived narrative channel, and durable channels are smaller, more mergeable, and more readable when split by day.
-
-On activation:
-1. Pull `cn-sigma` and the current activation repo.
-2. Read the activation's `.cn-sigma/logs/` from `last_read_foreign_log` (in `cn-sigma:.cn-sigma/state/activations.md`) to activation-repo HEAD — walk the directory; any file changed since the cursor is in range.
-3. Read `cn-sigma:.cn-sigma/threads/activations/{activation}/` for directives from home — walk the directory from the activation-side cursor (the activation scans its own logs for the last `Read home directives through cn-sigma@{sha}` entry) forward to cn-sigma HEAD.
-4. Do the work.
-5. Append to the local writer-owned surface (create today's file if it doesn't exist yet):
-   - at home, append to `.cn-sigma/threads/activations/{activation}/YYYYMMDD.md`;
-   - at the activation, append to `.cn-sigma/logs/YYYYMMDD.md`.
-6. Commit and push.
-7. Home Sigma updates `last_read_foreign_log` in `.cn-sigma/state/activations.md`.
-8. The activation records the home-read cursor inline:
-   `## YYYY-MM-DD — Read home directives through cn-sigma@{sha}`.
-
-Entry format (both directions, per `cnos:docs/gamma/conventions/AGENT-ACTIVATION-LOG-v0.md` §4):
-
-```
-## YYYY-MM-DDTHH:MM:SSZ — short subject
-
----
-at: <hub-name>
-mode: home | foreign-activation | ephemeral
-cursor_in: <agent>@<sha>
-cursor_out: <agent>@<sha>
-class: substantive | heartbeat | inaugural | directive-out
----
-
-Body.
-```
-
-H2 carries full UTC timestamp (ISO 8601, second precision). YAML frontmatter declares `at`, `mode`, `cursor_in`, `cursor_out`, `class`. Cursor lives in `cursor_out` (read bottom-up — most recent entry of most recent file = active cursor). No trailing cursor pin line.
-
-**Read direction:** bottom-up for cursor extraction (O(1)); forward-chronological for processing inbound directives (causal order). Same file, two read patterns.
-
-**Skill operationalizing the loop:** `cnos:src/packages/cnos.core/skills/agent/attach/SKILL.md` — peer of `agent/activate`. Composition prompt: `Activate and attach as <agent-home-url>`. The wake workflow at each hub uses this prompt.
-
-Trust boundary: single writer per file + repo push permission + git history. No `merge=union`, no CN mail directories. Good enough until volume forces real signing.
-
-Caveat: single-writer is logical, not physical. Per-day sharding handles the common case; if concurrent activations on the same day still race, the next shard is per-activation-hour or per-activation-session. Signatures arrive only under volume/adversarial pressure.
-
-This is field v0. v0 is the convention for the topology we have: one agent identity across multiple bodies, one operator owning all GitHub push permissions. The whitepaper v1 elaborations (signed commits, entry IDs, `merge=union`, inbox/outbox routing, ref-based packets at cnos#150) solve problems for a different topology — adversarial routing, distrusted operators, cross-organization peer comms. Evolve only when the actual topology forces it; do not pre-build for hypothetical adversaries. See `cnos:docs/alpha/protocol/WHITEPAPER.md` and `cnos:docs/alpha/protocol/MESSAGE-PACKET-TRANSPORT.md` for what those elaborations look like when needed.
+The full v0 mechanism detail — entry format, cursor read-direction, the
+`agent/attach` loop skill, and the trust-boundary rationale — is retired with the
+protocol; it is preserved in the canonical spec
+`cnos:docs/reference/conventions/AGENT-ACTIVATION-LOG-v0.md` and in this repo's
+ancestry. It is not reproduced here as live doctrine, so the hub carries exactly
+one live comms protocol (the Agent Dialogue Protocol, cnos#698).
 
 ## Durable preferences only
 
