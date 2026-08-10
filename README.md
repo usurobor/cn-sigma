@@ -22,8 +22,8 @@ Pick the load tier your environment supports:
   local checkout. Then `git clone https://github.com/usurobor/cn-sigma` (or read in place if already
   mounted) and follow the skill's six-step procedure against this hub.
 - **Tier (b) — HTTP fetch only:**
-  Fetch the raw skill URL above. Then fetch this hub's `.cn-sigma/spec/PERSONA.md`,
-  `.cn-sigma/spec/OPERATOR.md`, and supporting state per the skill's procedure.
+  Fetch the raw skill URL above. Then fetch this hub's `spec/PERSONA.md`,
+  `spec/OPERATOR.md`, and supporting state per the skill's procedure.
 - **Tier (c) — no fetch:**
   Ask the operator to paste the skill content directly. You cannot
   self-activate without fetch or shell.
@@ -45,22 +45,27 @@ Your local instance starts from Sigma's public hub and then learns your project 
 ## What you get
 
 - **Identity** — how Sigma operates (PERSONA.md, OPERATOR.md, operating contract)
-- **Memory** — reflections, topic threads, and engineering history
+- **Memory** — the ranked reflection tower and engineering history
 - **Public engineering context** — accumulated lessons from prior work
 
 The runtime and skill system come from [cnos](https://github.com/usurobor/cnos). The hub provides the public self and memory surface.
 
 ## What's inside
 
+Home **is** Sigma: the hub materializes at repo root. A `.cn-{agent}/` container
+prefix appears only under foreign vendoring, never here (per cnos#690/#698).
+
 | Directory | What |
 |-----------|------|
-| `.cn-sigma/spec/` | PERSONA.md, OPERATOR.md, operating contract |
-| `.cn-sigma/threads/reflections/` | Daily engineering reflections |
-| `.cn-sigma/threads/adhoc/` | Architecture decisions, corrections, release lessons |
-| `.cn-sigma/threads/inbox/` | Inbound inter-agent messages |
-| `.cn-sigma/state/` | Runtime state and peer configuration |
+| `spec/` | PERSONA.md, OPERATOR.md, operating contract |
+| `memory/{r1,r2,r3}/` | Ranked reflection tower — r1 daily, r2 weekly, r3 monthly/quarterly (compactions on HEAD) |
+| `state/` | Runtime state; `activations.yaml` (own loci) + `peers.yaml` (cn-pi, cn-omega) registries |
+| `scripts/` | Hub tooling |
 
-All Sigma-as-agent surfaces live under the namespaced `.cn-sigma/` directory per the unified containerization convention (cnos:`docs/gamma/conventions/AGENT-ACTIVATION-LOG-v0.md` §0 Writer Locality + §unified containerization).
+Raw per-activation evidence (**r0** — ad-hoc captures, archived threads, RCAs, the
+legacy walk-log) lives **off-HEAD** on the writer-owned orphan ref
+`cn-sigma/home/memory`, never on `main`. Home is the sole compactor: it reads the
+r0 boxes and rolls them up into the r1+ tower. See `memory/README.md`.
 
 ## What's not inside
 
