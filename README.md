@@ -19,6 +19,8 @@ no-delete-while-registered.
 | `rca/` | Root-cause analyses (pre-#704). | relocated from `main:memory/rca/` |
 | `legacy/activations-walklog.md` | The pre-#704 `state/activations.md` prose walk-log (activation-log-v0 cursor narrative). | recovered from ancestry `62a128257^` |
 | `legacy/peers.md` | The pre-#704 `state/peers.md` narrative. | recovered from ancestry `79f0a6531^` |
+| `legacy/state-wave.md` | The old cross-cutting wave/working-state file (v3.83.0-era; retired-process channels). | relocated from `main:state/wave.md` (lean-state pass) |
+| `legacy/state-inbound-index.json` | Old inbound-message dedup index (3 accepted pi receipts; superseded by #698 feeds+cursors). | relocated from `main:state/inbound-index.json` |
 | `migration/704-self-coherence.md` | Self-coherence receipt for the #704 home normalization. | this migration |
 | `migration/PRUNE-MANIFEST.md` | Stale-ref / dead-script disposition manifest (cnos#704 AC6). | this migration |
 
