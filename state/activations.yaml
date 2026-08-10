@@ -6,9 +6,10 @@ schema: cnos.home-activations.v1
 # relocated to cn-sigma/home/memory:legacy/activations-walklog.md (r0 box, zero loss).
 #
 # Two ref layers per locus:
-#   - log_v0: the activation-log-v0 foreign->home cursor. This is the LIVE
-#     mechanism today (per cnos AGENT-ACTIVATION-LOG-v0). last_read_foreign_log
-#     SHAs are real, carried forward from the old registry.
+#   - log_v0: the activation-log-v0 foreign->home cursor VALUE, carried forward
+#     as a datum. The log-v0 walk PROTOCOL is RETIRED (superseded by #698; see
+#     spec/OPERATOR.md "Retired mechanism"). Only last_read_foreign_log survives
+#     — real SHAs from the old registry — not the walk mechanism itself.
 #   - feeds: the #690/#698 box-topology {dialogue,memory,state} feed refs.
 #     The box-topology runtime does not exist yet (future #690 Sub 2-5 work),
 #     so these ref names are prospective and last_read_sha is null/pending.
