@@ -95,7 +95,8 @@ only when Sigma is vendored *into someone else's* repo — never here.)
 | `memory/{r1,r2,r3}/` | The diary — ranked reflection tower (daily → weekly → longer). |
 | `state/activations.yaml` | Sigma's own loci — the same identity running in other repos (cnos, bumpt, tsc, …). |
 | `state/peers.yaml` | The other agents — `cn-pi`, `cn-omega`. |
-| `scripts/` | Hub tooling. |
+| `scripts/` | Hub tooling (e.g. `remote-service`). |
+| `.cn/` | cnos config — pinned package deps (`deps.json`, `deps.lock.json`) and hub config. Managed by `cn`; not the `.cn-{agent}/` vendoring wrapper below. |
 
 ## What's not inside
 
