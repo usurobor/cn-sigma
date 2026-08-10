@@ -15,7 +15,8 @@ agree — and completes the AC2 relocation #18 deferred.
 | Change | Before (#18) | After (this branch) |
 |---|---|---|
 | `main:memory/` | README + r1 + r2 + r3 + **adhoc(233) + archived(10) + rca(4)** | README + r1 + r2 + r3 **only** (cn-pi parity) |
-| raw r0 (adhoc/archived/rca) | on HEAD | relocated to `cn-sigma/home/memory` box (this ref) |
+| raw r0 (adhoc 233 + archived 10 + rca 3) | on HEAD | relocated to `cn-sigma/home/memory` box (this ref) |
+| 4th rca (`704-home-normalization.md`, the #18 receipt) | on HEAD | superseded by this receipt; **not** relocated; ancestry-only at `ed35583` (see proof below) |
 | `cn-sigma/home/memory` box | empty (README only) | holds `adhoc/`, `archived/`, `rca/`, `legacy/`, `migration/` |
 | `README.md` router | pointed bodies at deleted `.cn-sigma/` wrapper (404) | unwrapped layout; `spec/`, `memory/{r1,r2,r3}`, `state/` |
 | `memory/README.md` | claimed r0 off-HEAD at nonexistent `../_r0-box/` | truthful; r0 → `cn-sigma/home/memory` ref |
@@ -26,13 +27,23 @@ agree — and completes the AC2 relocation #18 deferred.
 
 ## Zero content loss (proof)
 
-- **248 files changed vs #18, 16 832 deletions** — every deleted path is one of:
-  (a) a raw-r0 file now living on this box (`adhoc/`, `archived/`, `rca/`), and
-  (b) still reachable in `main` ancestry at pre-removal commits.
-- Relocation is **copy-to-box then strip-from-HEAD**, not delete: the 246 r0 files
-  exist in **two** places — this box (live r0) and `main` ancestry (historical).
-- The v0 walk-log (124 KB) was recovered from ancestry `62a128257^` and the old
-  `state/peers.md` from `79f0a6531^`; both now live under `legacy/`.
+**246 substantive r0 files relocated** — `adhoc` 233 + `archived` 10 + `rca` 3.
+These are **dual-reachable**: live on this box **and** reachable in `main` ancestry
+at pre-removal commits (`git ls-tree` blob hashes identical — box `adhoc/archived/rca`
+trees match `#18:.cn-sigma/threads/*` byte-for-byte). Relocation is
+**copy-to-box then strip-from-HEAD**, not delete.
+
+**One rca file is superseded, not relocated (disposition):**
+`memory/rca/704-home-normalization.md` — the **prior #18 self-coherence receipt**,
+which described a tree that never shipped (the very defect the β review of #18 named,
+C1). It is **superseded by this receipt** and intentionally **not** placed on the
+box: preserving a known-false receipt as live r0 would re-introduce the incoherence.
+It remains recoverable in `main` ancestry at `ed35583` (ancestor of the head). So of
+the 4 files under `#18:memory/rca/`, **3 relocate** to `rca/` here; **1 is
+superseded** and ancestry-only by design. No substantive r0 is ancestry-only.
+
+The v0 walk-log (124 KB) was recovered from ancestry `62a128257^` and the old
+`state/peers.md` from `79f0a6531^`; both now live under `legacy/`.
 
 ## AC status (cnos#704 / cn-sigma#19)
 
